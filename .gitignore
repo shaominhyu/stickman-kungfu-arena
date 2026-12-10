@@ -1,0 +1,4 @@
+node_modules/
+dist/*.webcodecs.mp4
+dist/*.mix.wav
+.DS_Store

@@ -1,0 +1,28 @@
+{
+  "name": "stickman-kungfu-arena",
+  "version": "1.0.0",
+  "description": "抖音竖屏 (1080x1920 60FPS) 火柴人功夫系列 HTML5 骨骼物理动画引擎与确定性 MP4 导出器 — 第一集：李小龙 VS 成龙",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "export": "node scripts/export-mp4.mjs"
+  },
+  "keywords": [
+    "stickman",
+    "animation",
+    "html5-canvas",
+    "webcodecs",
+    "mp4-export",
+    "bruce-lee",
+    "jackie-chan",
+    "douyin"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "mp4-muxer": "^5.2.2"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

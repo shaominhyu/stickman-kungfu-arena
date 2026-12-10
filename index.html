@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火柴人功夫宇宙 · Stickman Kung-Fu Arena (1080×1920 60FPS MP4 Studio)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='50' font-size='48'>🥋</text></svg>" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left/Center: 9:16 Vertical Cinema Stage -->
+    <main class="stage-column">
+      <div class="phone-frame" id="phoneFrame">
+        <canvas id="stageCanvas" width="1080" height="1920"></canvas>
+
+        <!-- Optional Douyin Safe-Zone Preview Overlay (HTML-only, never baked into MP4!) -->
+        <div class="douyin-overlay hidden" id="douyinOverlay" aria-hidden="true">
+          <div class="dy-top-bar">返回 · 搜索 · 推荐 | 顶部遮挡区 (160px)</div>
+          <div class="dy-safe-rect">抖音核心视觉安全区 (X: 68–925, Y: 170–1520)</div>
+          <div class="dy-right-icons">
+            <div class="dy-icon">👤</div>
+            <div class="dy-icon">❤️<span>88.6w</span></div>
+            <div class="dy-icon">💬<span>6.2w</span></div>
+            <div class="dy-icon">⭐<span>19.4w</span></div>
+            <div class="dy-icon">↗️<span>9.1w</span></div>
+            <div class="dy-disc">🎵</div>
+          </div>
+          <div class="dy-bottom-caption">
+            <strong>@火柴人功夫宇宙</strong>
+            <p>#火柴人动画 #李小龙vs成龙 #功夫卡点 第一集：截拳道双节棍对决板凳功醉拳！你觉得谁赢了？</p>
+          </div>
+        </div>
+
+        <!-- Click-to-start overlay prompt -->
+        <button class="tap-start-overlay" id="tapStartBtn" type="button">
+          <span class="play-badge">▶</span>
+          <span class="tap-title">点击开启声画同步预览</span>
+          <span class="tap-sub">EP.01 李小龙 VS 成龙 · 1080×1920 · 60FPS</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Right: Studio Control & MP4 Export Panel -->
+    <aside class="control-panel">
+      <header class="panel-header">
+        <div class="brand-tag">STICKMAN KUNG-FU ARENA · 抖音竖屏引擎</div>
+        <h1 id="epTitle">第一集：李小龙 VS 成龙</h1>
+        <p id="epSubtitle" class="subtitle">截拳道双节棍 对决 板凳功醉八仙 · 33.2s 黄金完播时长</p>
+      </header>
+
+      <!-- Transport & Timeline -->
+      <section class="card">
+        <div class="row-between">
+          <span class="card-label">时间轴与帧级控制</span>
+          <span class="telemetry" id="telemetryText">00.00s / 33.18s · Frame 0 · Beat -6.0</span>
+        </div>
+
+        <input
+          type="range"
+          id="timelineSlider"
+          min="0"
+          max="1990"
+          value="0"
+          step="1"
+          class="timeline-slider"
+        />
+
+        <div class="transport-row">
+          <button id="playPauseBtn" class="btn btn-primary" type="button">▶ 播放</button>
+          <button id="restartBtn" class="btn" type="button">⏮ 重播</button>
+          <button id="prevFrameBtn" class="btn btn-sm" type="button" title="上一帧">-1帧</button>
+          <button id="nextFrameBtn" class="btn btn-sm" type="button" title="下一帧">+1帧</button>
+          <select id="speedSelect" class="select-sm" title="预览倍速">
+            <option value="1" selected>1.0x 原速</option>
+            <option value="0.5">0.5x 慢镜赏析</option>
+            <option value="0.25">0.25x 逐帧丝滑</option>
+          </select>
+        </div>
+
+        <div class="act-chips" id="actChips"></div>
+      </section>
+
+      <!-- Priority #1: Multi-Layer Martial Arts Sound Mixer & Audition -->
+      <section class="card">
+        <div class="row-between">
+          <span class="card-label">五层合成打击音效 & 混音台</span>
+          <label class="toggle-pill">
+            <input type="checkbox" id="safeZoneToggle" />
+            <span>显示抖音UI安全框</span>
+          </label>
+        </div>
+
+        <div class="slider-group">
+          <label for="sfxVolSlider">
+            <span>打击音效增益 (高频脆裂+饱和中频+超低频震波)</span>
+            <strong id="sfxVolVal">115%</strong>
+          </label>
+          <input type="range" id="sfxVolSlider" min="0" max="160" value="115" />
+        </div>
+
+        <div class="slider-group">
+          <label for="bgmVolSlider">
+            <span>132 BPM 卡点配乐音量 (自动侧链闪避)</span>
+            <strong id="bgmVolVal">74%</strong>
+          </label>
+          <input type="range" id="bgmVolSlider" min="0" max="120" value="74" />
+        </div>
+
+        <div class="sfx-test-grid">
+          <button class="btn btn-xs" data-sfx-test="one_inch_punch" type="button">🔊 试听：寸拳震波</button>
+          <button class="btn btn-xs" data-sfx-test="wood_shatter" type="button">🔊 试听：李三脚碎凳</button>
+          <button class="btn btn-xs" data-sfx-test="weapon_clash" type="button">🔊 试听：双节棍硬碰</button>
+          <button class="btn btn-xs" data-sfx-test="bruce_cry" type="button">🔊 试听：李小龙战吼</button>
+        </div>
+      </section>
+
+      <!-- Deterministic 60fps MP4 Export -->
+      <section class="card export-card">
+        <div class="row-between">
+          <span class="card-label">确定性 60FPS H.264 MP4 导出</span>
+          <span class="spec-pill">1080×1920 · 12Mbps · 48kHz</span>
+        </div>
+        <p class="export-desc">
+          采用 WebCodecs 逐帧离线渲染 + OfflineAudioContext 采样级混音，无论电脑是否掉帧，导出的 MP4 均为恒定满血 60.00 FPS 丝滑成片。
+        </p>
+
+        <button id="exportMp4Btn" class="btn btn-export" type="button">
+          🎬 一键导出抖音高清 MP4
+        </button>
+
+        <div class="progress-wrap hidden" id="exportProgressWrap">
+          <div class="progress-bar">
+            <div class="progress-fill" id="exportProgressFill"></div>
+          </div>
+          <div class="progress-status" id="exportStatusText">准备中...</div>
+        </div>
+      </section>
+
+      <!-- Episode Selection (Series Architecture) -->
+      <section class="card">
+        <div class="row-between">
+          <span class="card-label">剧集列表 (可扩展架构)</span>
+          <select id="episodeSelect" class="select-sm"></select>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
